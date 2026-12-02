@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IconifyIcon",
+  "description": "El documento como icono de Iconify (issue #125): el contenido de su raíz, limpio de metadatos y datos de editores, y su caja.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "documentId",
+    "body",
+    "left",
+    "top",
+    "width",
+    "height"
+  ],
+  "properties": {
+    "documentId": {
+      "type": "string",
+      "description": "Identificador del documento, asignado por la aplicación."
+    },
+    "body": {
+      "type": "string",
+      "description": "Contenido del icono: lo que va dentro de <svg>, sin espacios entre etiquetas."
+    },
+    "left": {
+      "type": "number",
+      "description": "x del viewBox."
+    },
+    "top": {
+      "type": "number",
+      "description": "y del viewBox."
+    },
+    "width": {
+      "type": "number",
+      "description": "Ancho del viewBox (o del documento si no tiene)."
+    },
+    "height": {
+      "type": "number",
+      "description": "Alto del viewBox (o del documento si no tiene)."
+    }
+  }
+}

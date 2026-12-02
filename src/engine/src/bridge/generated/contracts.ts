@@ -261,6 +261,22 @@ export interface HistoryState {
   readonly redoAction: string | null;
 }
 
+/** El documento como icono de Iconify (issue #125): el contenido de su raíz, limpio de metadatos y datos de editores, y su caja. */
+export interface IconifyIcon {
+  /** Identificador del documento, asignado por la aplicación. */
+  readonly documentId: string;
+  /** Contenido del icono: lo que va dentro de <svg>, sin espacios entre etiquetas. */
+  readonly body: string;
+  /** x del viewBox. */
+  readonly left: number;
+  /** y del viewBox. */
+  readonly top: number;
+  /** Ancho del viewBox (o del documento si no tiene). */
+  readonly width: number;
+  /** Alto del viewBox (o del documento si no tiene). */
+  readonly height: number;
+}
+
 /** Atajo de teclado pulsado con el lienzo enfocado que el motor no atiende. */
 export interface KeyboardShortcut {
   /** Tecla, como KeyboardEvent.key en minúsculas ("s", "n", "f4"). */
@@ -650,6 +666,11 @@ export interface BridgeCommands {
   readonly "app.ping": { readonly payload: AppPing; readonly response: AppPong };
   /** Selecciona todos los objetos del grupo en el que está el usuario, o del documento si no ha entrado en ninguno. */
   readonly "selection.selectAll": { readonly payload: DocumentRef; readonly response: DocumentRef };
+  /** Da el documento como icono de Iconify para exportarlo a un conjunto Iconify JSON. No cambia el documento. */
+  readonly "document.exportIconify": {
+    readonly payload: DocumentRef;
+    readonly response: IconifyIcon;
+  };
   /** Quita de <defs> las definiciones a las que no llega nada del documento, tampoco a través de otras definiciones (degradados, patrones, recortes, símbolos…). Es un paso del historial; sin nada que quitar, no hay paso. */
   readonly "document.cleanDefinitions": {
     readonly payload: DocumentRef;
@@ -777,6 +798,7 @@ export type BridgeEventName = keyof BridgeEvents;
 export const BRIDGE_COMMAND_NAMES: readonly BridgeCommandName[] = [
   "app.ping",
   "selection.selectAll",
+  "document.exportIconify",
   "document.cleanDefinitions",
   "selection.setGeometry",
   "selection.setStyle",

@@ -283,6 +283,21 @@ public sealed record HistoryState(
     [property: JsonPropertyName("undoAction")] string? UndoAction,
     [property: JsonPropertyName("redoAction")] string? RedoAction);
 
+/// <summary>El documento como icono de Iconify (issue #125): el contenido de su raíz, limpio de metadatos y datos de editores, y su caja.</summary>
+/// <param name="DocumentId">Identificador del documento, asignado por la aplicación.</param>
+/// <param name="Body">Contenido del icono: lo que va dentro de &lt;svg&gt;, sin espacios entre etiquetas.</param>
+/// <param name="Left">x del viewBox.</param>
+/// <param name="Top">y del viewBox.</param>
+/// <param name="Width">Ancho del viewBox (o del documento si no tiene).</param>
+/// <param name="Height">Alto del viewBox (o del documento si no tiene).</param>
+public sealed record IconifyIcon(
+    [property: JsonPropertyName("documentId")] string DocumentId,
+    [property: JsonPropertyName("body")] string Body,
+    [property: JsonPropertyName("left")] double Left,
+    [property: JsonPropertyName("top")] double Top,
+    [property: JsonPropertyName("width")] double Width,
+    [property: JsonPropertyName("height")] double Height);
+
 /// <summary>Atajo de teclado pulsado con el lienzo enfocado que el motor no atiende.</summary>
 /// <param name="Key">Tecla, como KeyboardEvent.key en minúsculas ("s", "n", "f4").</param>
 /// <param name="CtrlKey">Ctrl pulsado.</param>
@@ -801,6 +816,9 @@ public static class BridgeCommands
     /// <summary>Selecciona todos los objetos del grupo en el que está el usuario, o del documento si no ha entrado en ninguno.</summary>
     public static readonly BridgeCommand<DocumentRef, DocumentRef> SelectionSelectAll = new("selection.selectAll");
 
+    /// <summary>Da el documento como icono de Iconify para exportarlo a un conjunto Iconify JSON. No cambia el documento.</summary>
+    public static readonly BridgeCommand<DocumentRef, IconifyIcon> DocumentExportIconify = new("document.exportIconify");
+
     /// <summary>Quita de &lt;defs&gt; las definiciones a las que no llega nada del documento, tampoco a través de otras definiciones (degradados, patrones, recortes, símbolos…). Es un paso del historial; sin nada que quitar, no hay paso.</summary>
     public static readonly BridgeCommand<DocumentRef, DefinitionsCleaned> DocumentCleanDefinitions = new("document.cleanDefinitions");
 
@@ -971,6 +989,7 @@ public static class BridgeEvents
 [JsonSerializable(typeof(GradientRequest))]
 [JsonSerializable(typeof(GradientStop))]
 [JsonSerializable(typeof(HistoryState))]
+[JsonSerializable(typeof(IconifyIcon))]
 [JsonSerializable(typeof(KeyboardShortcut))]
 [JsonSerializable(typeof(NodeSelection))]
 [JsonSerializable(typeof(ObjectArrange))]

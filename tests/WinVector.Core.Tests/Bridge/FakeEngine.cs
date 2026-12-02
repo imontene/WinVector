@@ -206,6 +206,10 @@ internal sealed class FakeEngine
                 StylesSet.Add(payload.GetRawText());
                 _transport.RespondOk(id, name, $$"""{"documentId":"{{documentId}}","changed":true}""");
                 break;
+            case "document.exportIconify":
+                Commands.Add($"{name} {documentId}");
+                _transport.RespondOk(id, name, $$"""{"documentId":"{{documentId}}","body":"<rect width='24' height='24'/>","left":0,"top":0,"width":24,"height":24}""");
+                break;
             case "document.cleanDefinitions":
                 Commands.Add($"{name} {documentId}");
                 _transport.RespondOk(id, name, $$"""{"documentId":"{{documentId}}","removed":{{CleanedDefinitions}}}""");

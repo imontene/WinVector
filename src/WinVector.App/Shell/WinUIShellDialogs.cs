@@ -55,6 +55,20 @@ internal sealed class WinUIShellDialogs(Window window, ResourceLoader resources)
         return file?.Path;
     }
 
+    public async Task<string?> PickIconifyFileAsync(string suggestedFileName)
+    {
+        var picker = new FileSavePicker
+        {
+            SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
+            SuggestedFileName = Path.GetFileNameWithoutExtension(suggestedFileName),
+            DefaultFileExtension = ".json",
+        };
+        picker.FileTypeChoices.Add(resources.GetString("FileTypeIconify"), [".json"]);
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(window));
+        var file = await picker.PickSaveFileAsync();
+        return file?.Path;
+    }
+
     public async Task<UnsavedChangesChoice> AskToSaveChangesAsync(string documentName)
     {
         var dialog = CreateDialog(
