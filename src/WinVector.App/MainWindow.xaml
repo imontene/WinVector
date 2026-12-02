@@ -135,6 +135,11 @@
                                 <KeyboardAccelerator Key="S" Modifiers="Control,Shift" />
                             </MenuFlyoutItem.KeyboardAccelerators>
                         </MenuFlyoutItem>
+                        <!-- El documento como icono de un conjunto Iconify JSON (issue #125). -->
+                        <MenuFlyoutItem
+                            x:Uid="MenuFileExportIconify"
+                            AutomationProperties.AutomationId="MenuFileExportIconify"
+                            Command="{x:Bind ViewModel.ExportIconifyCommand}" />
                         <MenuFlyoutSeparator />
                         <MenuFlyoutItem x:Uid="MenuFileCloseTab" Click="OnCloseTabClick">
                             <MenuFlyoutItem.KeyboardAccelerators>

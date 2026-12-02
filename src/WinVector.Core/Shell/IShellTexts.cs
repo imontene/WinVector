@@ -39,6 +39,15 @@ public interface IShellTexts
     /// <summary>Explicación de un fallo del motor al guardar.</summary>
     string EngineUnavailable(string fileName);
 
+    /// <summary>Título del error al exportar ("No se pudo exportar").</summary>
+    string ExportFailedTitle { get; }
+
+    /// <summary>El archivo elegido para exportar no es un conjunto de iconos de Iconify.</summary>
+    string NotIconifyFile(string fileName);
+
+    /// <summary>Aviso tras exportar el icono ("Icono «logo» exportado a iconos.json").</summary>
+    string IconExported(string iconName, string fileName);
+
     /// <summary>
     /// Texto de la orden de deshacer con la acción que se desharía ("Deshacer mover"). Con una acción
     /// null o desconocida, el texto genérico ("Deshacer").

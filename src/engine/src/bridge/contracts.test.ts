@@ -411,6 +411,14 @@ const examples: readonly BridgeMessage[] = [
   {
     ...base,
     kind: "response",
+    id: "c31",
+    name: "document.exportIconify",
+    ok: true,
+    payload: { documentId: "d1", body: "<path/>", left: 0, top: 0, width: 24, height: 24 },
+  },
+  {
+    ...base,
+    kind: "response",
     id: "c30",
     name: "document.cleanDefinitions",
     ok: true,
@@ -487,6 +495,8 @@ function summarize(message: BridgeMessage): string {
       case "selection.useGradient":
       case "selection.setShape":
         return `cambió: ${String(message.payload.changed)}`;
+      case "document.exportIconify":
+        return `icono ${String(message.payload.width)}×${String(message.payload.height)}`;
       case "document.cleanDefinitions":
         return `limpias: ${String(message.payload.removed)}`;
       case "clipboard.copy":
@@ -533,6 +543,8 @@ function summarize(message: BridgeMessage): string {
         return `usar ${message.payload.id} en ${message.payload.property}`;
       case "document.cleanDefinitions":
         return `limpiar ${message.payload.documentId}`;
+      case "document.exportIconify":
+        return `exportar ${message.payload.documentId}`;
       case "path.cornerRadius":
         return `radio ${String(message.payload.radius)}`;
       case "selection.setText":
@@ -654,6 +666,7 @@ describe("contrato del puente", () => {
       "degradado fill radial 2",
       "usar cielo en stroke",
       "biblioteca: cielo",
+      "icono 24×24",
       "limpias: 3",
       "radio 4.5",
       "texto bloqueado: text-path",

@@ -11,6 +11,7 @@ import {
 } from "./bridge";
 import {
   cleanDefinitions,
+  iconifyIcon,
   applyArtboard,
   DocumentManager,
   readArtboard,
@@ -335,6 +336,10 @@ bridge.handle("document.close", ({ documentId }) =>
     refreshOverlay();
     return { documentId };
   }),
+);
+
+bridge.handle("document.exportIconify", ({ documentId }) =>
+  withDocumentErrors(() => ({ documentId, ...iconifyIcon(documents.get(documentId).serialize()) })),
 );
 
 bridge.handle("document.cleanDefinitions", ({ documentId }) =>

@@ -34,6 +34,12 @@ internal sealed class TestTexts : IShellTexts
 
     public string EngineUnavailable(string fileName) => $"Motor no disponible: {fileName}";
 
+    public string ExportFailedTitle => "No se pudo exportar";
+
+    public string NotIconifyFile(string fileName) => $"No es Iconify: {fileName}";
+
+    public string IconExported(string iconName, string fileName) => $"{iconName} → {fileName}";
+
     public string UndoCommand(string? action) => action is null ? "Deshacer" : $"Deshacer {action}";
 
     public string RedoCommand(string? action) => action is null ? "Rehacer" : $"Rehacer {action}";
@@ -95,6 +101,12 @@ internal sealed class FakeDialogs : IShellDialogs
     public Task<string?> PickFileToSaveAsync(string suggestedFileName)
     {
         Calls.Add($"guardar como {suggestedFileName}");
+        return Task.FromResult(SavePaths.Count > 0 ? SavePaths.Dequeue() : null);
+    }
+
+    public Task<string?> PickIconifyFileAsync(string suggestedFileName)
+    {
+        Calls.Add($"exportar iconify {suggestedFileName}");
         return Task.FromResult(SavePaths.Count > 0 ? SavePaths.Dequeue() : null);
     }
 

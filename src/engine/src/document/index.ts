@@ -20,3 +20,4 @@ export {
   type ArtboardSettings,
 } from "./artboard";
 export * from "./collect";
+export * from "./iconify";

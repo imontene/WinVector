@@ -64,6 +64,13 @@
       "response": "DocumentRef"
     },
     {
+      "name": "document.exportIconify",
+      "kind": "command",
+      "description": "Da el documento como icono de Iconify para exportarlo a un conjunto Iconify JSON. No cambia el documento.",
+      "payload": "DocumentRef",
+      "response": "IconifyIcon"
+    },
+    {
       "name": "document.cleanDefinitions",
       "kind": "command",
       "description": "Quita de <defs> las definiciones a las que no llega nada del documento, tampoco a través de otras definiciones (degradados, patrones, recortes, símbolos…). Es un paso del historial; sin nada que quitar, no hay paso.",

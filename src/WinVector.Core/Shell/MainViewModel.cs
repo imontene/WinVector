@@ -77,6 +77,7 @@ public sealed partial class MainViewModel : ObservableObject
         Add("open", OpenCommand);
         Add("save", SaveCommand);
         Add("save-as", SaveAsCommand);
+        Add("export-iconify", ExportIconifyCommand);
         Add("close-tab", new AsyncRelayCommand(() => RequestCloseDocumentAsync(SelectedDocument)));
         Add("undo", UndoCommand);
         Add("redo", RedoCommand);
@@ -1492,6 +1493,7 @@ public sealed partial class MainViewModel : ObservableObject
         RedoCommand.NotifyCanExecuteChanged();
         SelectAllCommand.NotifyCanExecuteChanged();
         CleanDefinitionsCommand.NotifyCanExecuteChanged();
+        ExportIconifyCommand.NotifyCanExecuteChanged();
         PasteCommand.NotifyCanExecuteChanged();
         ZoomInCommand.NotifyCanExecuteChanged();
         ZoomOutCommand.NotifyCanExecuteChanged();
@@ -1531,6 +1533,8 @@ public sealed partial class MainViewModel : ObservableObject
         public Task<string?> PickFileToOpenAsync() => Task.FromResult<string?>(null);
 
         public Task<string?> PickFileToSaveAsync(string suggestedFileName) => Task.FromResult<string?>(null);
+
+        public Task<string?> PickIconifyFileAsync(string suggestedFileName) => Task.FromResult<string?>(null);
 
         public Task<UnsavedChangesChoice> AskToSaveChangesAsync(string documentName) => Task.FromResult(UnsavedChangesChoice.Cancel);
 

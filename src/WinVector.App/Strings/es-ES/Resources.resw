@@ -315,6 +315,24 @@ Distribuido bajo la licencia Apache 2.0.</value>
   <data name="FileTypeSvg" xml:space="preserve">
     <value>Imagen SVG</value>
   </data>
+  <data name="FileTypeIconify" xml:space="preserve">
+    <value>Iconify JSON</value>
+  </data>
+  <data name="MenuFileExportIconify.Text" xml:space="preserve">
+    <value>Exportar como Iconify JSON…</value>
+  </data>
+  <data name="PaletteNameExportIconify" xml:space="preserve">
+    <value>Exportar como Iconify JSON</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>No se pudo exportar</value>
+  </data>
+  <data name="NotIconifyFile" xml:space="preserve">
+    <value>«{0}» no es un conjunto de iconos de Iconify. Elige otro archivo o uno nuevo.</value>
+  </data>
+  <data name="IconExported" xml:space="preserve">
+    <value>Icono «{0}» exportado a {1}.</value>
+  </data>
   <data name="SaveChangesTitle" xml:space="preserve">
     <value>¿Quieres guardar los cambios de {0}?</value>
   </data>

@@ -34,6 +34,12 @@ public interface IShellDialogs
     /// <summary>Pide dónde guardar, proponiendo un nombre. Devuelve null si el usuario cancela.</summary>
     Task<string?> PickFileToSaveAsync(string suggestedFileName);
 
+    /// <summary>
+    /// Pide dónde exportar el icono en Iconify JSON (un conjunto nuevo o uno existente). Devuelve null
+    /// si el usuario cancela.
+    /// </summary>
+    Task<string?> PickIconifyFileAsync(string suggestedFileName);
+
     /// <summary>Pregunta si guardar los cambios de un documento antes de cerrarlo.</summary>
     Task<UnsavedChangesChoice> AskToSaveChangesAsync(string documentName);
 
